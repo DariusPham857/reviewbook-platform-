@@ -1,0 +1,16 @@
+# Progress
+- [x] 2026-11-05: Added MVP use case diagram (editable draw.io + local PNG preview), aligned with the planned scope. Implementation tasks remain Todo.
+- [x] 2026-11-05: Saved the MVC plan in `MVP/Plan.md` and 12 implementation tasks in `MVP/tasks/`; registered links in AGENT.md. All implementation tasks remain Todo; no PHP or database changes.
+- [x] 2026-11-05: Added `coding_style.md`, based on monastore readability and adapted to the lab/PDO requirements; registered it in `AGENT.md`. Documentation only; MVP features remain pending.
+- [ ] Weekly tasks 4, 5, 6, 8, 9 zipped separately
+- [ ] DB created + exported (scripts/export_db.sh)
+- [ ] List reviews
+- [ ] Add / edit / delete review
+- [ ] Join (author + category) displayed
+- [ ] Image upload + display
+- [ ] Contact form -> admin email
+- [ ] Validation (HTML5 + PHP)
+- [ ] Accessibility checks
+- [ ] Responsive CSS
+- [ ] Report (written by student), PDF <= 2000 words
+- [ ] Viva prep (8th/9th Jan)

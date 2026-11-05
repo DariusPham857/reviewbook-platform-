@@ -1,0 +1,6 @@
+# AI usage log (needed for Harvard referencing)
+| Date | Tool + version | Prompt (short) | File/lines affected | What was kept/changed | Understood? |
+|---|---|---|---|---|---|
+| 2026-11-05 | Codex + drawio-skill | Draw a use case diagram for the Bookblog MVP | `MVP/diagrams/`; `MVP/Plan.md`; docs logs | Created 2 actors and 6 use cases based on the saved plan, editable XML and a local PNG preview. No login/role separation inferred. Local Pillow renderer included because native draw.io is missing and online viewer is blocked. | Pending student review |
+| 2026-11-05 | Codex (model version not exposed) | Save the agreed MVC plan and break it into small tasks | `MVP/Plan.md`; `MVP/tasks/`; `AGENT.md`; docs logs | Saved architecture, interfaces, sequence and acceptance checks; created 12 Todo task checklists and linked the plan. Documentation only. | Pending student review |
+| 2026-11-05 | Codex (model version not exposed) | Read monastore and define a simple shared coding style for the Bookblog MVP | `coding_style.md`; `AGENT.md`; `docs/progress.md`; `docs/test-log.md`; this log | Documented readable controller/function/template flow, PDO rules, MVP order and verification; linked the guide from AGENT.md. No runtime code changed. | Pending student review |
