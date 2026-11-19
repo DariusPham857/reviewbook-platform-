@@ -1,6 +1,6 @@
 ﻿# Bookblog
 
-Bookblog dùng PHP thuần + PDO + MySQL, tổ chức theo mẫu `edusiteWebsite`. Cấu trúc và luồng xử lý hiện tại được ghi trong [edusite-structure.md](docs/edusite-structure.md), [AGENT.md](AGENT.md) và [coding_style.md](coding_style.md).
+Bookblog dùng PHP thuần + PDO + MySQL. 
 
 ```text
 bookblog/
