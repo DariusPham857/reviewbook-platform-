@@ -1,10 +1,13 @@
 # Quy ước coding — Bookblog
 
 Áp dụng cho mọi code mới và code sửa trong `bookblog/`, kể cả code do AI tạo.
+Theo yêu cầu mới nhất, cấu trúc tham chiếu là `../edusiteWebsite/website`: code web nằm trong `website/`, trang xử lý nằm trong `model/`, hàm/config/session trong `include/`, giao diện trong `asset/templates/`; giữ PHP thuần và PDO.
 Mục tiêu: code đơn giản, đọc được từ trên xuống, chạy được trên XAMPP và người học giải thích được trong buổi viva.
 Đọc cùng [AGENT.md](AGENT.md). Các hard rules trong AGENT.md được ưu tiên khi có xung đột.
 
 ## 1. Cách học từ monastore
+
+Nguồn cấu trúc hiện tại đã chuyển sang Edusite: đọc index.php, include/init.php, include/function.php, include/check_session.php, model/home.php, model/questions.php và asset/templates/layout.html.php. Lấy cách chia thư mục và luồng xử lý, không sao chép credential, dữ liệu hay nghiệp vụ Q&A/login/voting. Ghi chú monastore bên dưới là nguồn tham khảo ban đầu.
 
 Đã tham khảo các file trong `../monastore/`: `app/Controllers/StoreController.php`, `app/Controllers/AuthController.php`, `app/Models/Product.php`, `app/Models/Customer.php`, `app/Core/Database.php`, `app/Core/View.php`, `app/Views/store/index.php` và `css/auth.css`.
 
@@ -17,7 +20,7 @@ Giữ những điểm dễ hiểu:
 
 Điều chỉnh cho Bookblog:
 
-- Giữ cấu trúc controller + `templates/` + `includes/` của bài lab Jokes.
+- Giữ trách nhiệm controller/model/view, gom code hiện có vào các thư mục MVC theo yêu cầu người dùng.
 - Dùng PDO thay cho MySQLi; không sao chép `Database` hay model của monastore.
 - Ưu tiên hàm có tên rõ nghĩa; không đưa class MVC, router, autoloader hoặc framework vào MVP.
 - Truyền biến cho template trực tiếp; tránh `extract()`, `compact()` và chuỗi fallback khó đọc khi có thể dùng biến rõ ràng.
@@ -27,14 +30,19 @@ Giữ những điểm dễ hiểu:
 
 | Vị trí | Trách nhiệm |
 |---|---|
-| Controller như `index.php`, `addreview.php`, `editreview.php` | Đọc request, kiểm tra dữ liệu, gọi hàm DB, chọn template hoặc redirect |
-| `includes/DatabaseConnection.php` | Tạo kết nối PDO dùng chung, charset `utf8mb4`, bật exception |
-| `includes/DatabaseFunctions.php` | Các hàm truy vấn PDO có tên rõ nghĩa |
-| `templates/` | HTML và PHP hiển thị: `foreach`, `if`, escape dữ liệu |
-| `css/` | CSS dùng chung và responsive |
-| `images/` hoặc `uploads/` | Ảnh theo cấu trúc bài lab |
+| `website/index.php` | Chuyển tới model/home.php |
+| `website/model/` | Trang PHP xử lý request, validation và chọn template |
+| `website/include/init.php` | Nạp config, PDO, hàm dùng chung, xử lý lỗi và session |
+| `website/include/config.php` | Đọc root .env, định nghĩa PROJECT_ROOT, WEBSITE_ROOT, BASE_URL |
+| `website/include/database_connection.php` | Tạo kết nối PDO, utf8mb4 và exception |
+| `website/include/function.php` | Hàm truy vấn, upload, validation, mail và render dùng chung |
+| `website/include/auth.php`, `check_session.php` | Khởi tạo session và kiểm tra CSRF; chưa có login |
+| `website/asset/templates/*.html.php` | HTML: foreach/if, escape, header/sidebar/footer và layout |
+| `website/asset/css/`, `js/`, `image/` | Tài nguyên giao diện |
+| `website/asset/uploads/covers/` | File ảnh, chặn truy cập trực tiếp |
+| `website/PHPMailer/` | Thư viện SMTP giữ nguyên source/license |
 
-Tiếp tục cách ghép layout của lab khi có code nguồn. Không tự thay cấu trúc lab bằng một bộ khung mới.
+Website là document root. Trang model nạp init.php/check_session.php trước output; renderPage dùng ob_start → template.html.php → ob_get_clean thành $contentView → layout.html.php. Tên model ở đây theo Edusite, là trang điều phối request chứ không phải class ORM. Không thêm framework.
 Không đặt SQL trong template. Không đọc `$_POST` trong hàm DB; controller truyền tham số vào hàm.
 Chỉ tách hàm dùng chung khi có nhu cầu thực tế hoặc khi việc tách giúp giải thích code dễ hơn.
 
@@ -51,7 +59,7 @@ Chỉ tách hàm dùng chung khi có nhu cầu thực tế hoặc khi việc tá
 - Comment bằng tiếng Anh đơn giản khi cần giải thích lý do hoặc bước xử lý; không comment lại điều hiển nhiên.
 - Không thêm type, pattern hoặc thư viện chỉ để code trông chuyên nghiệp; dùng những gì phù hợp với bài lab và giải thích được.
 
-Ví dụ **hàm truy vấn**, đặt trong `includes/DatabaseFunctions.php` sau khi xác nhận schema thực tế:
+Ví dụ **hàm truy vấn**, đặt trong `website/include/function.php` sau khi xác nhận schema thực tế:
 
 ```php
 function findReviewById(PDO $pdo, int $reviewId): array|false

@@ -1,0 +1,8 @@
+/website/asset/uploads/covers/*
+!/website/asset/uploads/covers/.gitkeep
+/var/*
+!/var/.htaccess
+/website/include/*.local.php
+/.env
+/.env.*
+!/.env.example

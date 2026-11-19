@@ -3,14 +3,7 @@
 Instructions for any AI assistant (Claude Code, Copilot, etc.) working in this repo.
 Read this file first, then the files in `references/` and `docs/` before changing code.
 
-## Coding style (required)
-- Read and follow [coding_style.md](coding_style.md) before creating, editing, or reviewing code.
-- It defines the shared PHP, PDO, template, validation, and MVP implementation conventions, adapted from `../monastore/` for the lab structure.
-- The hard rules below take precedence if there is a conflict. Apply the style guide to new and changed code without unrelated rewrites.
-
 ## Project
-Read the [MVP MVC plan](MVP/Plan.md) and [task index](MVP/tasks/README.md) before implementing MVP features. Follow task dependencies and keep task statuses aligned with actual work.
-
 - Module: COMP1841 Web Programming 1 (University of Greenwich)
 - Theme: blog platform for book reviews (reviews, authors/reviewers, categories/genres)
 - Stack: PHP + PDO + MySQL (XAMPP / localhost), HTML5, CSS, small amount of JS
@@ -21,9 +14,8 @@ Read the [MVP MVC plan](MVP/Plan.md) and [task index](MVP/tasks/README.md) befor
 2. PDO only. Never MySQLi. Always prepared statements with bound parameters.
 3. Only add code the student can explain in a 10-minute viva. No clever patterns the student has not been taught. Prefer simple named functions, then generic reusable ones.
 4. Every AI-generated snippet or external source is logged in `docs/ai-usage-log.md` (what, where, why, changes made) so it can be referenced in Harvard style.
-5. The written report is NOT AI-written. The agent must not draft report prose. It may help with diagrams' structure, test-case ideas, or proofreading only if the student asks, and that gets logged.
-6. Required features: list entries, add/edit/delete, a JOIN shown on screen, an image per entry, contact form emailing an admin.
-7. Accessibility + validation must be real and testable: labels on inputs, alt text, semantic HTML, contrast, keyboard use, HTML5 validation plus PHP server-side validation.
+5. Required features: list entries, add/edit/delete, a JOIN shown on screen, an image per entry, contact form emailing an admin.
+6. Accessibility + validation must be real and testable: labels on inputs, alt text, semantic HTML, contrast, keyboard use, HTML5 validation plus PHP server-side validation.
 
 ## Workflow for each task
 1. Read `docs/progress.md` and the relevant file in `references/`.
