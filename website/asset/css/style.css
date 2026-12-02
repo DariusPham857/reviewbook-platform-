@@ -28,6 +28,20 @@ nav, .actions {
 .logout-form {
     margin: 0;
 }
+.google-signin {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid #777;
+    border-radius: 4px;
+    background: #fff;
+    color: #242b32;
+    font-weight: 600;
+    text-decoration: none;
+}
+.google-signin:hover, .google-signin:focus-visible {
+    background: #f0f0f0;
+    text-decoration: underline;
+}
 .logout-form button {
     padding: 0;
     border: 0;
@@ -80,12 +94,56 @@ main {
     object-fit: contain;
     margin: 1.5rem 0;
 }
+.avatar {
+    display: block;
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border: 1px solid #67726c;
+    border-radius: 50%;
+    margin: 1rem 0;
+}
 .body-text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 form {
     max-width: 680px;
+}
+.inline-form {
+    display: inline-flex;
+    max-width: none;
+    align-items: center;
+    gap: .5rem;
+    margin: .25rem .5rem .25rem 0;
+}
+.inline-form select, .inline-form button {
+    width: auto;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th, td {
+    padding: .75rem;
+    border: 1px solid #c6c6bd;
+    text-align: left;
+    vertical-align: top;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 label {
     display: block;

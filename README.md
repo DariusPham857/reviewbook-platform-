@@ -50,7 +50,9 @@ Apache/XAMPP đặt DocumentRoot tới đường dẫn tuyệt đối bookblog/w
 
 ## Database và cấu hình
 
-Tài khoản đăng ký tại `/model/sign_up.php`, đăng nhập tại `/model/login.php`. Mật khẩu được lưu dạng hash trong bảng `account`; PHP session lưu trạng thái đăng nhập. Cần đăng nhập để thêm, sửa hoặc xóa review. Bản MVP này chưa phân quyền theo chủ sở hữu review: mọi tài khoản đã đăng nhập đều có thể sửa/xóa review. Với database đã có, chạy một lần `php scripts/setup_accounts.php` (hoặc dùng đường dẫn PHP Laragon đầy đủ); lệnh chỉ tạo bảng nếu chưa có.
+Tài khoản đăng ký tại `/model/sign_up.php`, đăng nhập tại `/model/login.php`. Mật khẩu được lưu dạng hash trong bảng `account`; PHP session lưu trạng thái đăng nhập. Cần đăng nhập để thêm review; user chỉ có thể sửa/xóa review mình tạo, còn admin có thể quản lý tất cả review. Review cũ giữ chủ sở hữu rỗng để không làm sai lệch dữ liệu.
+
+Với database đã có, chạy một lần `php scripts/migrate_user_management.php`. Script thêm role `admin`/`user`, profile/avatar, trạng thái khóa và ownership nullable; nó gán role admin cho `khanhninhkhoi@gmail.com` nếu tài khoản này đã tồn tại. Tài khoản mới luôn là `user`; không có xác thực email hoặc đổi/quên mật khẩu.
 
 Database chính: MySQL Laragon 127.0.0.1:3306, tên bookblog_mvp. Dữ liệu nằm trong E:/laragon/data/mysql-8.4. Instance thử nghiệm 33071 đã được xóa.
 

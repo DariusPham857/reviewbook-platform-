@@ -8,4 +8,6 @@
     <input id="password" name="password" type="password" autocomplete="current-password" required>
     <p><button type="submit">Log in</button></p>
 </form>
+<p class="login-divider">Or</p>
+<p><a class="google-signin" href="<?= escape(pageUrl('google_login.php')) ?>">Sign in with Google</a></p>
 <p>New here? <a href="<?= escape(pageUrl('sign_up.php')) ?>">Create an account</a>.</p>

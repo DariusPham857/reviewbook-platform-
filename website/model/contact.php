@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../include/check_session.php";
-requireMethod(['GET', 'POST']);
+require_once __DIR__ . "/../include/check_session.php"; 
+requireMethod(['GET', 'POST']); 
 requireCsrf();
 $review = ['name' => '', 'email' => '', 'message' => ''];
 $errors = [];

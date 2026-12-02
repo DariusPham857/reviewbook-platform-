@@ -6,7 +6,7 @@ if (PHP_SAPI !== 'cli') {
 }
 require __DIR__ . '/../website/include/database_connection.php';
 $pdo = getDatabaseConnection();
-foreach (['author', 'category', 'review'] as $table) {
+foreach (['author', 'category', 'review', 'account', 'roles'] as $table) {
     if ($pdo->query("SHOW TABLES LIKE '$table'")->fetch()) {
         fwrite(STDERR, "Existing tables found; setup cancelled.\n");
         exit(1);

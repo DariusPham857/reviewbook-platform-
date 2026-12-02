@@ -9,6 +9,9 @@ $review = findReviewById($pdo, $id);
 if ($review === false) {
     showError(404, 'Review not found.');
 }
+if (!canManageReview($review)) {
+    showError(403, 'You can only delete your own reviews.');
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (deleteReview($pdo, $id) === 0) {
         showError(404, 'Review no longer exists.');

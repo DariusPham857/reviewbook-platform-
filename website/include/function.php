@@ -71,7 +71,7 @@ function pageUrl(string $page, array $parameters = []): string
 function escape(mixed $value): string
 {
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
+} // take value into string
 
 function inputText(array $input, string $key): string
 {
@@ -111,6 +111,10 @@ function renderPage(string $template, string $pageTitle, array $variables = []):
     $message = $variables['message'] ?? '';
     $name = $variables['name'] ?? '';
     $email = $variables['email'] ?? '';
+    $account = $variables['account'] ?? [];
+    $users = $variables['users'] ?? [];
+    $roles = $variables['roles'] ?? [];
+    $search = $variables['search'] ?? '';
     ob_start();
     require WEBSITE_ROOT . '/asset/templates/' . $template . '.html.php';
     $contentView = ob_get_clean();
@@ -182,10 +186,11 @@ function executeQuery(PDO $pdo, string $sql, array $parameters = []): PDOStateme
 function reviewSelectSql(): string
 {
     return 'SELECT review.id, review.title, review.body, review.rating, review.review_date,
-        review.image, review.author_id, review.category_id,
-        author.name AS author_name, category.name AS category_name
+        review.image, review.author_id, review.category_id, review.account_id,
+        author.name AS author_name, category.name AS category_name, account.name AS account_name
         FROM review INNER JOIN author ON review.author_id = author.id
-        INNER JOIN category ON review.category_id = category.id';
+        INNER JOIN category ON review.category_id = category.id
+        LEFT JOIN account ON review.account_id = account.id';
 }
 
 function findAllReviews(PDO $pdo): array
@@ -210,9 +215,17 @@ function findAllCategories(PDO $pdo): array
 
 function insertReview(PDO $pdo, array $review): int
 {
-    executeQuery($pdo, 'INSERT INTO review (title, body, rating, review_date, image, author_id, category_id)
-        VALUES (:title, :body, :rating, :review_date, :image, :author_id, :category_id)', $review);
+    executeQuery($pdo, 'INSERT INTO review (title, body, rating, review_date, image, author_id, category_id, account_id)
+        VALUES (:title, :body, :rating, :review_date, :image, :author_id, :category_id, :account_id)', $review);
     return (int) $pdo->lastInsertId();
+}
+
+function canManageReview(array $review): bool
+{
+    if (!isset($_SESSION['account_id'])) {
+        return false;
+    }
+    return isAdmin() || ((int) ($review['account_id'] ?? 0) === (int) $_SESSION['account_id']);
 }
 
 function updateReview(PDO $pdo, int $reviewId, array $review): int

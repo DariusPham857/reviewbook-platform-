@@ -13,6 +13,9 @@ $original = $editing ? findReviewById($pdo, $id) : null;
 if ($editing && $original === false) {
     showError(404, 'Review not found.');
 }
+if ($editing && !canManageReview($original)) {
+    showError(403, 'You can only edit your own reviews.');
+}
 $authors = findAllAuthors($pdo);
 $categories = findAllCategories($pdo);
 $review = ['title' => '', 'body' => '', 'rating' => '', 'review_date' => date('Y-m-d'),
@@ -43,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($editing) {
                 updateReview($pdo, $id, $values);
             } else {
+                $values['account_id'] = (int) $_SESSION['account_id'];
                 insertReview($pdo, $values);
             }
         } catch (Throwable $error) {
